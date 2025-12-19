@@ -28,7 +28,8 @@ class ResultController extends Controller
             return $engine->compute($student, $term);
         });
 
-        return response()->json($result);
+        // Return a DTO (API Resource)
+        return new \App\Http\Resources\StudentResultResource($result);
     }
 
     public function classResult(Request $request, SchoolClass $class)
@@ -55,7 +56,8 @@ class ResultController extends Controller
             return ['class_id' => $class->id, 'term' => $term->name ?? null, 'results' => $results];
         });
 
-        return response()->json($classResult);
+        // Wrap in API Resource DTO
+        return new \App\Http\Resources\ClassResultResource($classResult);
     }
 
     protected function resolveEngine($school)

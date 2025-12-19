@@ -20,7 +20,9 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        //
+        // Disable automatic JSON Resource wrapping so API Resources return top-level objects
+        \Illuminate\Http\Resources\Json\JsonResource::withoutWrapping();
+
         Schema::defaultStringLength(191);
     }
 }
