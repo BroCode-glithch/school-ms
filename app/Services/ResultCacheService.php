@@ -25,7 +25,12 @@ class ResultCacheService
     public function incrementStudentVersion(int $studentId): int
     {
         $key = $this->studentVersionKey($studentId);
-        return Cache::increment($key) ?: Cache::put($key, 2) || 2;
+        if (Cache::has($key)) {
+            return (int) Cache::increment($key);
+        }
+
+        Cache::put($key, 2, $this->ttl);
+        return 2;
     }
 
     public function getClassVersion(int $classId): int
@@ -36,7 +41,12 @@ class ResultCacheService
     public function incrementClassVersion(int $classId): int
     {
         $key = $this->classVersionKey($classId);
-        return Cache::increment($key) ?: Cache::put($key, 2) || 2;
+        if (Cache::has($key)) {
+            return (int) Cache::increment($key);
+        }
+
+        Cache::put($key, 2, $this->ttl);
+        return 2;
     }
 
     public function getSchoolVersion(int $schoolId): int
@@ -47,7 +57,12 @@ class ResultCacheService
     public function incrementSchoolVersion(int $schoolId): int
     {
         $key = $this->schoolVersionKey($schoolId);
-        return Cache::increment($key) ?: Cache::put($key, 2) || 2;
+        if (Cache::has($key)) {
+            return (int) Cache::increment($key);
+        }
+
+        Cache::put($key, 2, $this->ttl);
+        return 2;
     }
 
     /* Key builders */
